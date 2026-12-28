@@ -12,7 +12,7 @@ sculptures = [
     "price": 175
 }
 ]
-print(len(sculptures))
+print(f"Total sculptures: {len(sculptures)}")
 for sculpture in sculptures:   
     if sculpture["price"] > 400:
         print(f'{sculpture["name"]} - ${sculpture["price"]}')
