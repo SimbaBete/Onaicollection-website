@@ -73,6 +73,13 @@
       <p id="lbMaterial"></p>
       <p id="lbSculptor" class="lightbox-detail"></p>
       <p id="lbDims" class="lightbox-detail"></p>
+
+      <div id="lbStorySection" style="display: none;">
+        <h4>Curator's Insight</h4>
+        <p id="lbStory"></p>
+        <small>AI-generated interpretation</small>
+      </div>
+
       <p id="lbPrice" class="lightbox-price"></p>
       
       <div id='product-component-1786580439229'></div>
@@ -130,6 +137,22 @@
   const lbPrice = document.getElementById('lbPrice');
   let current = 0;
   let imgIndex = 0;
+  let sculpturesStories = [];
+
+  fetch("sculpture_stories.json")
+    .then(response => {
+      if (!response.ok) {
+        throw new Error("Failed to load sculpture stories");
+      }
+      return response.json();
+    })
+    .then(data => {
+      sculptureStories = data;
+      console.log("Sculpture stories loaded:", sculptureStories.length);
+    })
+    .catch(error => {
+      console.error("Error loading sculpture stories:", error);
+    });
 
   function renderImage() {
     const w = WORKS[current];
@@ -179,6 +202,20 @@ if (w.shipping) {
     lbSculptor.style.display = w.sculptor ? '' : 'none';
     lbPrice.textContent = w.price || '';
     lbPrice.style.display = w.price ? '' : 'none';
+    const matchingStory = sculptureStories.find(
+      sculpture => sculpture.title === w.title
+    );
+
+    const storySection = document.getElementById("lbStorySection");
+    const storyText = document.getElementById("lbStory");
+
+    if (matchingStory && matchingStory.story) {
+      storyText.textContent = matchingStory.story;
+      storySection.style.display = "block";
+    } else {
+      storyText.textContent = "";
+      storySection.style.display = "none";
+    }
 
     // Clear the previous Shopify product
   const shopifyContainer = document.getElementById('product-component-1786580439229');
