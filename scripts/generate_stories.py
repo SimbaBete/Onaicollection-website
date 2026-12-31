@@ -22,7 +22,7 @@ end = content.rindex("]") + 1
 
 sculptures = json5.loads(content[start:end])
 
-selected_sculptures = sculptures[:12]
+selected_sculptures = sculptures
 
 output_path = project_path / "sculpture_stories.json"
 
@@ -49,7 +49,10 @@ client = genai.Client(api_key=api_key)
 for index, sculpture in enumerate(selected_sculptures, start=1):
     print(f"Proccesing {index}/{len(selected_sculptures)}: {sculpture['title']}")
 
-
+    if sculpture["title"] in completed_titles:
+            print(f"Skipping {sculpture['title']} - story already exists")
+            continue
+    
     image_path = project_path / sculpture["images"][0]
 
     image = Image.open(image_path)
@@ -80,10 +83,7 @@ for index, sculpture in enumerate(selected_sculptures, start=1):
     -Return only the description
     """
 
-    if sculpture["title"] in completed_titles:
-        print(f"Skipping {sculpture['title']} - story already exists")
-        continue
-
+    
 
     try:
         
@@ -101,10 +101,19 @@ for index, sculpture in enumerate(selected_sculptures, start=1):
             "story": response.text
         })
 
-        print("Story generated successfully")
+        completed_titles.add(sculpture["title"])
+
+        with output_path.open("w", encoding="utf-8") as file:
+             json.dump(results, file, indent=4, ensure_ascii=False)
+
+        print("Story generated and saved successfully")
 
     except Exception as e:
         print(f"Failed to generate story for {sculpture['title']}: {e}")
+
+        if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
+             print("API limit reached. Progress has been saved.")
+             break
 
     time.sleep(5)
 
