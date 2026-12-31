@@ -560,3 +560,37 @@ footer a:hover {
   opacity: 0.6;
 }
 }
+
+/*AI Curator's Insight */
+
+#lbStorySection {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(160, 140, 100, 0.3);
+}
+
+#lbStorySection h4 {
+  font-family: Garamond, Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: #9c865d;
+  margin-bottom: 12px;
+}
+
+#lbStorySection #lbStory {
+  font-family: Garamond, Georgia, serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #555;
+  text-transform: none;
+  letter-spacing: normal;
+  margin-bottom: 10px;
+}
+
+#lbStorySection small {
+  font-family: Garamond, Georgia, serif;
+  font-size: 12px;
+  font-style: italic;
+  color: #999;
+}
